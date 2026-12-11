@@ -10,6 +10,7 @@ import 'package:jaidem/features/menu/presentation/pages/app_drawer.dart';
 import 'package:jaidem/features/notifications/presentation/pages/notification_mixin.dart';
 import 'package:jaidem/features/projects/data/models/project_model.dart';
 import 'package:jaidem/features/projects/presentation/pages/project_detail_page.dart';
+import 'package:jaidem/core/utils/helpers/html_text.dart';
 
 class ProjectsPage extends StatefulWidget {
   const ProjectsPage({super.key});
@@ -58,15 +59,8 @@ class _ProjectsPageState extends State<ProjectsPage> with NotificationMixin {
     }
   }
 
-  String _stripHtml(String html) {
-    return html
-        .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
-        .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n')
-        .replaceAll(RegExp(r'<[^>]*>'), '')
-        .replaceAll('&nbsp;', ' ')
-        .replaceAll('&amp;', '&')
-        .trim();
-  }
+  String _stripHtml(String html) =>
+      htmlToPlainText(html, paragraphBreak: '\n');
 
   String _formatDate(DateTime date) {
     return '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
@@ -173,7 +167,7 @@ class _ProjectsPageState extends State<ProjectsPage> with NotificationMixin {
   }
 
   Widget _buildProjectCard(ProjectModel project) {
-    final plainText = _stripHtml(project.text);
+    final plainText = _stripHtml(project.localizedText(Localizations.localeOf(context).languageCode));
     final hasImages = project.images.isNotEmpty;
 
     return GestureDetector(
@@ -224,7 +218,7 @@ class _ProjectsPageState extends State<ProjectsPage> with NotificationMixin {
               children: [
                 // Title
                 Text(
-                  project.title,
+                  project.localizedTitle(Localizations.localeOf(context).languageCode),
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,

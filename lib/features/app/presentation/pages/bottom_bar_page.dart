@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jaidem/core/data/services/activity_service.dart';
 import 'package:jaidem/core/localization/app_localizations.dart';
+import 'package:jaidem/core/utils/constants/app_constants.dart';
 import 'package:jaidem/core/utils/style/app_colors.dart';
 import 'package:jaidem/features/events/presentation/cubit/events_cubit.dart';
 import 'package:jaidem/features/events/presentation/pages/events_page.dart';
@@ -56,7 +57,9 @@ class _BottomBarPageState extends State<BottomBarPage>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       sl<ActivityService>().updateLastTimeInApp();
-      _refetchStories();
+      if (AppConstants.storiesEnabled) {
+        _refetchStories();
+      }
     }
   }
 

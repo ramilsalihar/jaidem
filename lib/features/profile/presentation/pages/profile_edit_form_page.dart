@@ -40,10 +40,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
   late final TextEditingController instagramController;
   late final TextEditingController whatsappController;
   late final TextEditingController telegramController;
-  late final TextEditingController inWhatIcanHelpController;
-  late final TextEditingController whatINeedController;
-  late final TextEditingController openToController;
   late final TextEditingController vkladToJaidemController;
+  late final TextEditingController benefitFromJaidemController;
+  late final TextEditingController helpToJaidemchilerController;
+  late final TextEditingController helpToKyrgyzstanController;
   List<String> _tags = [];
 
   String? _avatarUrl;
@@ -89,10 +89,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
     instagramController = TextEditingController();
     whatsappController = TextEditingController();
     telegramController = TextEditingController();
-    inWhatIcanHelpController = TextEditingController();
-    whatINeedController = TextEditingController();
-    openToController = TextEditingController();
     vkladToJaidemController = TextEditingController();
+    benefitFromJaidemController = TextEditingController();
+    helpToJaidemchilerController = TextEditingController();
+    helpToKyrgyzstanController = TextEditingController();
     _loadSpecialities();
     _loadStates();
     _loadOtherSchools();
@@ -290,10 +290,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
     instagramController.text = user.socialMedias?['instagram'] ?? '';
     whatsappController.text = user.socialMedias?['whatsapp'] ?? '';
     telegramController.text = user.telegram ?? '';
-    inWhatIcanHelpController.text = user.inWhatIcanHelp ?? '';
-    whatINeedController.text = user.whatINeed ?? '';
-    openToController.text = user.openTo ?? '';
     vkladToJaidemController.text = user.vkladToJaidem ?? '';
+    benefitFromJaidemController.text = user.benefitFromJaidem ?? '';
+    helpToJaidemchilerController.text = user.helpToJaidemchiler ?? '';
+    helpToKyrgyzstanController.text = user.helpToKyrgyzstan ?? '';
     _tags = List<String>.from(user.tags ?? []);
     _avatarUrl = user.avatar;
     _selectedUniversity = user.univer;
@@ -326,10 +326,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
     instagramController.dispose();
     whatsappController.dispose();
     telegramController.dispose();
-    inWhatIcanHelpController.dispose();
-    whatINeedController.dispose();
-    openToController.dispose();
     vkladToJaidemController.dispose();
+    benefitFromJaidemController.dispose();
+    helpToJaidemchilerController.dispose();
+    helpToKyrgyzstanController.dispose();
     super.dispose();
   }
 
@@ -445,10 +445,10 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
         univerStartDate: formatDate(_univerStartDate) ?? user.univerStartDate,
         univerEndDate: formatDate(_univerEndDate) ?? user.univerEndDate,
         telegram: telegramController.text,
-        inWhatIcanHelp: inWhatIcanHelpController.text,
-        whatINeed: whatINeedController.text,
-        openTo: openToController.text,
         vkladToJaidem: vkladToJaidemController.text,
+        benefitFromJaidem: benefitFromJaidemController.text,
+        helpToJaidemchiler: helpToJaidemchilerController.text,
+        helpToKyrgyzstan: helpToKyrgyzstanController.text,
         tags: _tags,
       );
 
@@ -728,37 +728,45 @@ class _ProfileEditFormPageState extends State<ProfileEditFormPage> with TimePick
                 ),
 
                 const SizedBox(height: 24),
-                _buildSectionTitle(context.tr('in_what_i_can_help'), Icons.volunteer_activism_outlined),
+                _buildSectionTitle(context.tr('community_profile'), Icons.handshake_outlined),
+                const SizedBox(height: 12),
+                Text(context.tr('benefit_from_jaidem'), style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 _buildTextField(
-                  controller: inWhatIcanHelpController,
-                  hint: context.tr('in_what_i_can_help'),
-                  icon: Icons.volunteer_activism_outlined,
+                  controller: benefitFromJaidemController,
+                  hint: context.tr('benefit_from_jaidem'),
+                  icon: Icons.lightbulb_outline,
                   maxLines: 3,
                 ),
-                const SizedBox(height: 12),
-                _buildTextField(
-                  controller: whatINeedController,
-                  hint: context.tr('what_i_need'),
-                  icon: Icons.front_hand_outlined,
-                  maxLines: 3,
-                ),
-                const SizedBox(height: 12),
-                _buildTextField(
-                  controller: openToController,
-                  hint: context.tr('open_to'),
-                  icon: Icons.door_front_door_outlined,
-                  maxLines: 3,
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
+                Text(context.tr('vklad_to_jaidem'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
                 _buildTextField(
                   controller: vkladToJaidemController,
                   hint: context.tr('vklad_to_jaidem'),
                   icon: Icons.handshake_outlined,
                   maxLines: 3,
                 ),
-
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
+                Text(context.tr('help_to_jaidemchiler'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
+                _buildTextField(
+                  controller: helpToJaidemchilerController,
+                  hint: context.tr('help_to_jaidemchiler'),
+                  icon: Icons.groups_outlined,
+                  maxLines: 3,
+                ),
+                const SizedBox(height: 16),
+                Text(context.tr('help_to_kyrgyzstan'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
+                _buildTextField(
+                  controller: helpToKyrgyzstanController,
+                  hint: context.tr('help_to_kyrgyzstan'),
+                  icon: Icons.flag_outlined,
+                  maxLines: 3,
+                ),
+                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 _buildSectionTitle(context.tr('tags'), Icons.tag_rounded),
                 const SizedBox(height: 8),
                 _buildTagsEditor(),

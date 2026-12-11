@@ -12,7 +12,7 @@ import 'package:jaidem/core/utils/style/app_colors.dart';
 import 'package:jaidem/features/menu/presentation/cubit/chat_cubit/chat_cubit.dart';
 import 'package:jaidem/features/menu/presentation/cubit/menu_cubit/menu_cubit.dart';
 import 'package:jaidem/features/menu/presentation/widgets/buttons/menu_button.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:jaidem/features/booking/presentation/hall_booking_page.dart';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
@@ -143,16 +143,14 @@ class _AppDrawerState extends State<AppDrawer> {
                   //   },
                   // ),
                   MenuButton(
-                    title: 'Зал брондоо',
+                    title: context.tr('hall_booking'),
                     iconData: Icons.meeting_room_rounded,
                     iconBackgroundColor: Colors.deepPurple.shade50,
                     iconColor: Colors.deepPurple.shade600,
                     onTap: () {
-                      Navigator.pop(context);
-                      launchUrl(
-                        Uri.parse('https://tr1mn.github.io/Jaidem_booking/'),
-                        mode: LaunchMode.externalApplication,
-                      );
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      navigator.push(MaterialPageRoute(builder: (_) => const HallBookingPage()));
                     },
                   ),
 

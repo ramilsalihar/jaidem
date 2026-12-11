@@ -1,5 +1,6 @@
 import 'package:jaidem/core/data/models/jaidem/details/additional_education_model.dart';
 import 'package:jaidem/core/data/models/jaidem/details/category_model.dart';
+import 'package:jaidem/core/data/models/jaidem/details/membership_level.dart';
 import 'package:jaidem/core/data/models/jaidem/details/flow_model.dart';
 import 'package:jaidem/core/data/models/jaidem/details/other_school_model.dart';
 import 'package:jaidem/core/data/models/jaidem/details/region_model.dart';
@@ -55,9 +56,13 @@ class PersonModel {
   final String? whatINeed;
   final String? openTo;
   final String? vkladToJaidem;
+  final String? benefitFromJaidem;
+  final String? helpToJaidemchiler;
+  final String? helpToKyrgyzstan;
   final String? telegram;
   final List<String>? tags;
   final CategoryModel? category;
+  final MembershipLevel? membershipLevel;
 
   const PersonModel({
     required this.id,
@@ -104,9 +109,13 @@ class PersonModel {
     this.whatINeed,
     this.openTo,
     this.vkladToJaidem,
+    this.benefitFromJaidem,
+    this.helpToJaidemchiler,
+    this.helpToKyrgyzstan,
     this.telegram,
     this.tags,
     this.category,
+    this.membershipLevel,
   });
 
   factory PersonModel.fromJson(Map<String, dynamic> json) {
@@ -178,11 +187,15 @@ class PersonModel {
       whatINeed: json['whatINeed'] as String?,
       openTo: json['openTo'] as String?,
       vkladToJaidem: json['vkladToJaidem'] as String?,
+      benefitFromJaidem: json['benefitFromJaidem'] as String?,
+      helpToJaidemchiler: json['helpToJaidemchiler'] as String?,
+      helpToKyrgyzstan: json['helpToKyrgyzstan'] as String?,
       telegram: json['telegram'] as String?,
       tags: (json['tags'] as List?)?.map((e) => e.toString()).toList(),
       category: json['category'] != null
           ? CategoryModel.fromJson(json['category'] as Map<String, dynamic>)
           : null,
+      membershipLevel: MembershipLevel.fromCode(json['membership_level'] as String?),
     );
   }
 
@@ -231,9 +244,13 @@ class PersonModel {
     String? whatINeed,
     String? openTo,
     String? vkladToJaidem,
+    String? benefitFromJaidem,
+    String? helpToJaidemchiler,
+    String? helpToKyrgyzstan,
     String? telegram,
     List<String>? tags,
     CategoryModel? category,
+    MembershipLevel? membershipLevel,
   }) {
     return PersonModel(
       id: id ?? this.id,
@@ -280,9 +297,13 @@ class PersonModel {
       whatINeed: whatINeed ?? this.whatINeed,
       openTo: openTo ?? this.openTo,
       vkladToJaidem: vkladToJaidem ?? this.vkladToJaidem,
+      benefitFromJaidem: benefitFromJaidem ?? this.benefitFromJaidem,
+      helpToJaidemchiler: helpToJaidemchiler ?? this.helpToJaidemchiler,
+      helpToKyrgyzstan: helpToKyrgyzstan ?? this.helpToKyrgyzstan,
       telegram: telegram ?? this.telegram,
       tags: tags ?? this.tags,
       category: category ?? this.category,
+      membershipLevel: membershipLevel ?? this.membershipLevel,
     );
   }
 

@@ -25,6 +25,7 @@ import 'package:jaidem/features/opros/domain/usecases/get_opros_status_usecase.d
 import 'package:jaidem/features/birthday/domain/usecases/get_my_birthday_reactions_usecase.dart';
 import 'package:intl/intl.dart';
 import 'package:jaidem/core/utils/helpers/content_filter.dart';
+import 'package:jaidem/core/utils/helpers/html_text.dart';
 
 @RoutePage()
 class ProfilePage extends StatefulWidget {
@@ -805,13 +806,12 @@ class _ProfileInfoTab extends StatelessWidget {
                 user.successHist!.map((s) => MapEntry(s.name, s.description.isNotEmpty ? s.description : null)).toList(),
               ),
 
-            // New fields
-            if (user.inWhatIcanHelp != null && user.inWhatIcanHelp!.isNotEmpty)
-              _buildInfoCard(context, context.tr('in_what_i_can_help'), Icons.volunteer_activism_outlined, user.inWhatIcanHelp!),
-            if (user.whatINeed != null && user.whatINeed!.isNotEmpty)
-              _buildInfoCard(context, context.tr('what_i_need'), Icons.front_hand_outlined, user.whatINeed!),
-            if (user.openTo != null && user.openTo!.isNotEmpty)
-              _buildInfoCard(context, context.tr('open_to'), Icons.door_front_door_outlined, user.openTo!),
+            if (user.benefitFromJaidem != null && user.benefitFromJaidem!.isNotEmpty)
+              _buildInfoCard(context, context.tr('benefit_from_jaidem'), Icons.lightbulb_outline, user.benefitFromJaidem!),
+            if (user.helpToJaidemchiler != null && user.helpToJaidemchiler!.isNotEmpty)
+              _buildInfoCard(context, context.tr('help_to_jaidemchiler'), Icons.groups_outlined, user.helpToJaidemchiler!),
+            if (user.helpToKyrgyzstan != null && user.helpToKyrgyzstan!.isNotEmpty)
+              _buildInfoCard(context, context.tr('help_to_kyrgyzstan'), Icons.flag_outlined, user.helpToKyrgyzstan!),
             if (user.vkladToJaidem != null && user.vkladToJaidem!.isNotEmpty)
               _buildInfoCard(context, context.tr('vklad_to_jaidem'), Icons.handshake_outlined, user.vkladToJaidem!),
 
@@ -1062,10 +1062,11 @@ class _ProfileInfoTab extends StatelessWidget {
     if (user.telegram != null && user.telegram!.isNotEmpty) {
       items.add(_InfoItem(Icons.send_rounded, 'Telegram', user.telegram!));
     }
-    if (user.category != null) {
-      final locale = Localizations.localeOf(context).languageCode;
-      items.add(_InfoItem(Icons.workspace_premium_outlined, context.tr('member_category'), user.category!.getLocalizedName(locale)));
-    }
+    items.add(_InfoItem(
+      Icons.workspace_premium_outlined,
+      context.tr('member_category'),
+      context.tr(user.membershipLevel?.localizationKey ?? 'membership_unassigned'),
+    ));
 
     if (items.isEmpty) return const SizedBox();
 
@@ -1603,15 +1604,8 @@ class _UserPostsTabState extends State<_UserPostsTab> {
     );
   }
 
-  String _stripHtml(String html) {
-    return html
-        .replaceAll(RegExp(r'<[^>]*>'), '')
-        .replaceAll('&nbsp;', ' ')
-        .replaceAll('&amp;', '&')
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .trim();
-  }
+  String _stripHtml(String html) =>
+      htmlToPlainText(html, paragraphBreak: '\n\n');
 
   String _formatDate(String? dateStr) {
     if (dateStr == null) return '';
@@ -1665,13 +1659,8 @@ class _CreateEditPostSheetState extends State<CreateEditPostSheet> {
     super.dispose();
   }
 
-  String _stripHtml(String html) {
-    return html
-        .replaceAll(RegExp(r'<[^>]*>'), '')
-        .replaceAll('&nbsp;', ' ')
-        .replaceAll('&amp;', '&')
-        .trim();
-  }
+  String _stripHtml(String html) =>
+      htmlToPlainText(html, paragraphBreak: '\n\n');
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();

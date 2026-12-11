@@ -483,7 +483,7 @@ class _JaidemDetailPageState extends State<JaidemDetailPage>
                       textAlign: TextAlign.center,
                     ),
                   ],
-                  if (_person.flow.name.isNotEmpty || _person.category != null) ...[
+                  if (_person.flow.name.isNotEmpty || _person.membershipLevel != null) ...[
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,
@@ -492,11 +492,9 @@ class _JaidemDetailPageState extends State<JaidemDetailPage>
                       children: [
                         if (_person.flow.name.isNotEmpty)
                           _buildSmallTag('${context.tr('flow')} ${_person.flow.name}'),
-                        if (_person.category != null)
+                        if (_person.membershipLevel != null)
                           _buildSmallTag(
-                            _person.category!.getLocalizedName(
-                              Localizations.localeOf(context).languageCode,
-                            ),
+                            context.tr(_person.membershipLevel!.localizationKey),
                             color: Colors.amber.shade700,
                             bgColor: Colors.amber.shade50,
                             icon: Icons.workspace_premium_rounded,
@@ -964,25 +962,12 @@ class _JaidemDetailPageState extends State<JaidemDetailPage>
               _person.successHist!.map((s) => MapEntry(s.name, s.description.isNotEmpty ? s.description : null)).toList(),
             ),
 
-          // New fields — accent cards
-          if (_person.inWhatIcanHelp != null && _person.inWhatIcanHelp!.isNotEmpty)
-            _buildAccentCard(
-              context,
-              title: context.tr('in_what_i_can_help'),
-              icon: Icons.volunteer_activism_rounded,
-              content: _person.inWhatIcanHelp!,
-              color: Colors.green,
-            ),
-          if (_person.whatINeed != null && _person.whatINeed!.isNotEmpty)
-            _buildAccentCard(
-              context,
-              title: context.tr('what_i_need'),
-              icon: Icons.front_hand_rounded,
-              content: _person.whatINeed!,
-              color: Colors.orange,
-            ),
-          if (_person.openTo != null && _person.openTo!.isNotEmpty)
-            _buildInfoCard(context, context.tr('open_to'), Icons.door_front_door_outlined, _person.openTo!),
+          if (_person.benefitFromJaidem != null && _person.benefitFromJaidem!.isNotEmpty)
+            _buildInfoCard(context, context.tr('benefit_from_jaidem'), Icons.lightbulb_outline, _person.benefitFromJaidem!),
+          if (_person.helpToJaidemchiler != null && _person.helpToJaidemchiler!.isNotEmpty)
+            _buildInfoCard(context, context.tr('help_to_jaidemchiler'), Icons.groups_outlined, _person.helpToJaidemchiler!),
+          if (_person.helpToKyrgyzstan != null && _person.helpToKyrgyzstan!.isNotEmpty)
+            _buildInfoCard(context, context.tr('help_to_kyrgyzstan'), Icons.flag_outlined, _person.helpToKyrgyzstan!),
           if (_person.tags != null && _person.tags!.isNotEmpty)
             _buildTagsSection(context, _person.tags!),
 
@@ -1119,9 +1104,11 @@ class _JaidemDetailPageState extends State<JaidemDetailPage>
     if (_person.telegram != null && _person.telegram!.isNotEmpty) {
       items.add(_InfoItem(Icons.send_rounded, 'Telegram', _person.telegram!));
     }
-    if (_person.category != null) {
-      items.add(_InfoItem(Icons.workspace_premium_outlined, context.tr('member_category'), _person.category!.getLocalizedName(locale)));
-    }
+    items.add(_InfoItem(
+      Icons.workspace_premium_outlined,
+      context.tr('member_category'),
+      context.tr(_person.membershipLevel?.localizationKey ?? 'membership_unassigned'),
+    ));
 
     if (items.isEmpty) return const SizedBox();
 

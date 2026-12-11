@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +26,16 @@ Future<void> main() async {
 
   await initInjections();
 
-  await PushNotificationService().initialize();
-
-  // Create goal reminder notification channel
-  await GoalReminderService().createChannel();
-
   runApp(const App());
+
+  // Permission prompts and notification services must not hold up the first frame.
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await PushNotificationService().initialize();
+      await GoalReminderService().createChannel();
+    } catch (error, stackTrace) {
+      log('Notification initialization failed',
+          name: 'AppStartup', error: error, stackTrace: stackTrace);
+    }
+  });
 }

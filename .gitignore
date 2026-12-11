@@ -52,3 +52,5 @@ app.*.map.json
 
 # Android signing credentials (also covered by android/.gitignore)
 key.properties
+
+.claude/

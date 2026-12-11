@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:jaidem/core/data/models/jaidem/person_model.dart';
+import 'package:jaidem/core/utils/constants/app_constants.dart';
 import 'package:jaidem/features/app/presentation/pages/bottom_bar_page.dart';
 import 'package:jaidem/features/app/presentation/pages/splash_screen.dart';
 import 'package:jaidem/features/auth/presentation/pages/login_page.dart';
@@ -123,12 +124,13 @@ class AppRouter extends RootStackRouter {
           duration: const Duration(milliseconds: 300),
         ),
 
-        CustomRoute(
-          page: StoryViewerRoute.page,
-          path: '/stories',
-          transitionsBuilder: TransitionsBuilders.fadeIn,
-          duration: const Duration(milliseconds: 300),
-        ),
+        if (AppConstants.storiesEnabled)
+          CustomRoute(
+            page: StoryViewerRoute.page,
+            path: '/stories',
+            transitionsBuilder: TransitionsBuilders.fadeIn,
+            duration: const Duration(milliseconds: 300),
+          ),
 
         CustomRoute(
           page: FilesRoute.page,

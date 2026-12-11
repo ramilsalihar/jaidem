@@ -9,6 +9,25 @@ class EventMapper {
   static int _toInt(dynamic value, [int fallback = 0]) =>
       value is int ? value : int.tryParse(value.toString()) ?? fallback;
 
+  /// Parses a date string preserving the wall-clock time from the original
+  /// timezone, ignoring the device's timezone. This way "2026-04-19T12:00:00+06:00"
+  /// always displays as 12:00 regardless of the device's timezone.
+  static DateTime _parseWallClock(String dateStr) {
+    final match = RegExp(r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})')
+        .firstMatch(dateStr);
+    if (match != null) {
+      return DateTime(
+        int.parse(match.group(1)!),
+        int.parse(match.group(2)!),
+        int.parse(match.group(3)!),
+        int.parse(match.group(4)!),
+        int.parse(match.group(5)!),
+        int.parse(match.group(6)!),
+      );
+    }
+    return DateTime.parse(dateStr).toLocal();
+  }
+
   static EventModel fromJson(Map<String, dynamic> json) {
     final flowList = json['flow'] as List<dynamic>? ?? [];
     return EventModel(
@@ -76,7 +95,7 @@ class EventMapper {
       title: model.title,
       description: model.description,
       conditions: model.conditions,
-      date: DateTime.parse(model.date),
+      date: _parseWallClock(model.date),
       location: model.location,
       phone: model.phone,
       email: model.email,

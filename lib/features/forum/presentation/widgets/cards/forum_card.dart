@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,6 +11,7 @@ import 'package:jaidem/features/forum/presentation/dialogs/comment_dialog.dart';
 import 'package:jaidem/features/jaidems/presentation/cubit/jaidems_cubit.dart';
 import 'package:jaidem/features/jaidems/presentation/pages/jaidem_detail_page.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:jaidem/core/utils/helpers/html_text.dart';
 
 class ForumCard extends StatefulWidget {
   const ForumCard({super.key, required this.forum});
@@ -378,6 +380,8 @@ class _ForumCardState extends State<ForumCard>
                       if (content.isNotEmpty) _buildContent(displayContent, isLongContent),
                       // Image
                       if (widget.forum.photo != null && !_imageFailed) _buildImage(),
+                      const SizedBox(height: 8),
+                      _buildActions(),
                     ],
                   ),
                 ),
@@ -498,29 +502,6 @@ class _ForumCardState extends State<ForumCard>
             color: Colors.grey.shade600,
           ),
         ),
-        const SizedBox(width: 8),
-        // Comment
-        GestureDetector(
-          onTap: () {
-            HapticFeedback.lightImpact();
-            showCommentBottomSheet(forumId: widget.forum.id);
-          },
-          child: Icon(
-            Icons.chat_bubble_outline_rounded,
-            color: Colors.grey.shade500,
-            size: 16,
-          ),
-        ),
-        const SizedBox(width: 10),
-        // Share
-        GestureDetector(
-          onTap: _handleShare,
-          child: Icon(
-            Icons.ios_share_outlined,
-            color: Colors.grey.shade500,
-            size: 16,
-          ),
-        ),
         const SizedBox(width: 10),
         // More options
         GestureDetector(
@@ -538,19 +519,41 @@ class _ForumCardState extends State<ForumCard>
     );
   }
 
-  String _stripHtml(String html) {
-    return html
-        .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
-        .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n\n')
-        .replaceAll(RegExp(r'<[^>]*>'), '')
-        .replaceAll('&nbsp;', ' ')
-        .replaceAll('&amp;', '&')
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#39;', "'")
-        .trim();
+  Widget _buildActions() {
+    final style = TextButton.styleFrom(
+      foregroundColor: AppColors.primary,
+      backgroundColor: AppColors.primary.withValues(alpha: 0.06),
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    );
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        TextButton.icon(
+          style: style,
+          onPressed: () {
+            HapticFeedback.lightImpact();
+            showCommentBottomSheet(forumId: widget.forum.id);
+          },
+          icon: const Icon(CupertinoIcons.chat_bubble, size: 24),
+          label: Text(context.tr('comment_action')),
+        ),
+        TextButton.icon(
+          style: style,
+          onPressed: _handleShare,
+          icon: const Icon(CupertinoIcons.paperplane, size: 24),
+          label: Text(context.tr('share_action')),
+        ),
+      ],
+    );
   }
+
+  String _stripHtml(String html) =>
+      htmlToPlainText(html, paragraphBreak: '\n\n');
 
   Widget _buildContent(String displayContent, bool isLongContent) {
     return Column(

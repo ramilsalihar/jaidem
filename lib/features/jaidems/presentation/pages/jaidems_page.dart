@@ -113,14 +113,12 @@ class _JaidemsPageState extends State<JaidemsPage>
         );
   }
 
-  /// Повторяет загрузку и списка участников, и ленты сторисов. Используется
-  /// в явных пользовательских действиях "обновить" (pull-to-refresh и кнопка
-  /// "Повторить" в состоянии ошибки), а не при каждом фильтре/поиске — так
-  /// разовый сбой сети в StoriesCubit не остаётся замороженным навсегда, но
-  /// лента не дёргается на каждое нажатие клавиши в поиске.
+  /// Refreshes members and, when enabled, the Stories feed.
   void _retryAll() {
     _fetchJaidems();
-    context.read<StoriesCubit>().fetchFeed();
+    if (AppConstants.storiesEnabled) {
+      context.read<StoriesCubit>().fetchFeed();
+    }
   }
 
   bool _hasActiveFilters() {
@@ -162,7 +160,8 @@ class _JaidemsPageState extends State<JaidemsPage>
           headerSliverBuilder: (context, innerBoxIsScrolled) {
             return [
               _buildSliverAppBar(innerBoxIsScrolled),
-              const SliverToBoxAdapter(child: StoriesStrip()),
+              if (AppConstants.storiesEnabled)
+                const SliverToBoxAdapter(child: StoriesStrip()),
             ];
           },
           body: BlocBuilder<JaidemsCubit, JaidemsState>(
