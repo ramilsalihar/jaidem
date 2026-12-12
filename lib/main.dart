@@ -28,6 +28,10 @@ Future<void> main() async {
 
   runApp(const App());
 
+  // Simulator screenshot runs (integration_test/screenshots_test.dart) pass
+  // SCREENSHOTS=true so the system permission dialog never covers the app.
+  if (const bool.fromEnvironment('SCREENSHOTS')) return;
+
   // Permission prompts and notification services must not hold up the first frame.
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {

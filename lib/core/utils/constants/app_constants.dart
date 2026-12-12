@@ -1,7 +1,7 @@
 class AppConstants {
   // App Info
   static const String appName = 'Jaidem';
-  static const String appVersion = '1.4.10';
+  static const String appVersion = '1.4.11';
 
   static const bool storiesEnabled = false;
 
