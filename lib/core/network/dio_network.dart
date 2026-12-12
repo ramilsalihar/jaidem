@@ -55,6 +55,22 @@ class DioNetwork {
         final token = prefs.getString(AppConstants.accessToken);
         final isExpired = token != null && JwtDecoder.isExpired(token);
 
+        // Several requests often start together with an expired token. The
+        // first 401 refreshes it; the rest reach this queue afterwards, when
+        // the stored token is already fresh, so replay them with it instead
+        // of failing the screen ("Failed to load user profile").
+        final sentWithStaleToken = token != null &&
+            !isExpired &&
+            error.requestOptions.headers['Authorization'] != 'Bearer $token' &&
+            error.requestOptions.extra[_retriedKey] != true;
+        if (error.response?.statusCode == 401 && sentWithStaleToken) {
+          try {
+            return handler.resolve(await _retry(error.requestOptions, token));
+          } on DioException catch (e) {
+            return handler.reject(e);
+          }
+        }
+
         if (error.response?.statusCode == 401 && isExpired) {
           if (!isRefreshing) {
             isRefreshing = true;
@@ -138,6 +154,16 @@ class DioNetwork {
         }
       },
     );
+  }
+
+  static const _retriedKey = 'jaidemRetriedWithFreshToken';
+
+  /// Replays [options] with [token] on a Dio without interceptors, so the
+  /// retry never waits behind the queued interceptor that is handling it.
+  static Future<Response<dynamic>> _retry(RequestOptions options, String token) {
+    options.headers['Authorization'] = 'Bearer $token';
+    options.extra[_retriedKey] = true;
+    return Dio().fetch(options);
   }
 
   // Функция для добавления запросов в очередь во время обновления токена
